@@ -1,0 +1,130 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 50px;
+}
+
+.main-content {
+  margin-top: 60px;
+}
+
+/* Section Styles */
+.section {
+  margin-bottom: 100px;
+  scroll-margin-top: 100px;
+}
+
+.section-title {
+  font-size: 32px;
+  color: var(--heading-color);
+  font-weight: 600;
+  margin-bottom: 50px;
+  position: relative;
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+  width: 100px;
+  height: 2px;
+  background-color: var(--primary-color);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 25px;
+  }
+
+  .main-content {
+    margin-top: 40px;
+  }
+
+  .section {
+    margin-bottom: 70px;
+  }
+
+  .section-title {
+    font-size: 28px;
+  }
+}
+
+/* Section spacing */
+.section {
+  scroll-margin-top: 100px;
+  margin-bottom: 150px;
+}
+
+.section-title {
+  font-size: clamp(32px, 5vw, 48px);
+  color: var(--heading-color);
+  font-weight: 700;
+  margin-bottom: 60px;
+  position: relative;
+  display: inline-block;
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 300px;
+  height: 1px;
+  margin-top: 20px;
+  background-color: var(--border-color);
+  position: relative;
+}
+
+.section-title::before {
+  content: "";
+  display: block;
+  width: 100px;
+  height: 4px;
+  background-color: var(--primary-color);
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  border-radius: 2px;
+}
+
+/* Container padding for mobile */
+@media (max-width: 768px) {
+  .section {
+    scroll-margin-top: 80px;
+    margin-bottom: 100px;
+  }
+
+  .section-title {
+    margin-bottom: 40px;
+  }
+
+  .section-title::after {
+    width: 200px;
+  }
+}
+
+/* Add these styles to your App.css */
+
+/* Main content area with padding for fixed header */
+.main-content {
+  padding-top: 100px; /* Add padding to account for fixed header */
+}
+
+/* Section styling with proper scroll margin */
+.section {
+  scroll-margin-top: 100px; /* Creates space when scrolling to section */
+  margin-bottom: 150px;
+  position: relative;
+}
+
+/* Alternative: Add an invisible pseudo-element for offset */
+.section::before {
+  content: "";
+  display: block;
+  height: 100px; /* Same as header height */
+  margin-top: -100px; /* Pulls the section up */
+  visibility: hidden;
+  pointer-events: none;
+}
